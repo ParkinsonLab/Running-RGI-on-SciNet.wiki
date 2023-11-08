@@ -20,7 +20,6 @@ The Resistance Gene Identifier (RGI) is used to predict antibiotic resistome(s) 
     #exit download node
     exit
     ```
-
 2. Running the RGI tool (example commands)
     
     ```bash
@@ -42,7 +41,8 @@ The Resistance Gene Identifier (RGI) is used to predict antibiotic resistome(s) 
     #run rgi
     #-t protein flag: if protein FASTA sequences are submitted, RGI skips ORF prediction and uses the protein sequences directly
     #takes me 1+ hour to run 400k protein sequences
-    singularity run -B $PWD:/home -B $SCRATCH -B $RGI ${RGI}/rgi_latest.sif rgi main --input_sequence $input --output_file $output --local --clean -t protein
+    #-n THREADS flag: number of CPU to use in BLAST search (default 16)
+    singularity run -B $PWD:/home -B $SCRATCH -B $RGI ${RGI}/rgi_latest.sif rgi main --input_sequence $input --output_file $output --local --clean -t protein -n THREADS
     
     #clear previous database load if you wish, not necessary
     singularity run -B $PWD:/home -B $SCRATCH -B $RGI ${RGI}/rgi_latest.sif rgi clean --local
